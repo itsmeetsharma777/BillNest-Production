@@ -15,7 +15,7 @@ type Category = { title: string; description: string; icon: typeof Settings2; se
 
 const shopkeeperCategories: Category[] = [
   { title: "General", description: "Shop preferences and everyday defaults.", icon: Settings2, section: { title: "General", description: "Set common defaults for your BillNest workspace.", fields: [
-    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi", "Punjabi"], description: "Preferred language for your workspace." },
+    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi"], description: "Preferred language for your workspace." },
     { key: "dateFormat", label: "Date format", kind: "select", options: ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], description: "Choose how dates are displayed." },
     { key: "timeFormat", label: "Time format", kind: "select", options: ["12-hour", "24-hour"], description: "Choose how times are displayed." },
     { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display preference only; existing invoice amounts and GST calculations are not converted." },
@@ -66,7 +66,7 @@ const shopkeeperCategories: Category[] = [
 
 const customerCategories: Category[] = [
   { title: "General", description: "Account preferences.", icon: Settings2, section: { title: "General", description: "Set your everyday BillNest preferences.", fields: [
-    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi", "Punjabi"], description: "Preferred language for your account." },
+    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi"], description: "Preferred language for your account." },
     { key: "dateFormat", label: "Date format", kind: "select", options: ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], description: "Choose how dates are displayed." },
     { key: "timeFormat", label: "Time format", kind: "select", options: ["12-hour", "24-hour"], description: "Choose how times are displayed." },
     { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display preference only; it does not convert amounts charged by a shop." },
