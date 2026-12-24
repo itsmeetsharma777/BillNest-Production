@@ -224,8 +224,8 @@ const selectClassName =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function SettingsPage() {
-  const settingsStepParam = new URLSearchParams(window.location.search).get("step");
-  const isBusinessSettingsView = settingsStepParam === "business" || settingsStepParam === "address";
+  const settingsParams = new URLSearchParams(window.location.search);
+  const isBusinessSettingsView = settingsParams.get("section") === "account";
   const [form, setForm] =
     useState<ShopForm>(EMPTY_FORM);
 
@@ -239,7 +239,7 @@ export default function SettingsPage() {
     useState(false);
 
   const [shopSettingsStep, setShopSettingsStep] =
-    useState<0 | 1>(() => settingsStepParam === "address" ? 1 : 0);
+    useState<0 | 1>(() => settingsParams.get("step") === "address" ? 1 : 0);
 
   const [error, setError] =
     useState("");
