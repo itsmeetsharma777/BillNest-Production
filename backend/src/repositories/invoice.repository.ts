@@ -98,6 +98,7 @@ export async function createInvoice(
     total: number;
     amountPaid: number;
     amountDue: number;
+    includeStandardTerms?: boolean;
     notes?: string;
   },
   session?: ClientSession,
