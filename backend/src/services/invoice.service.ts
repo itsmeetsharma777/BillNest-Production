@@ -1,6 +1,7 @@
 import { restoreVariantStock } from "../repositories/invoice.repository";
 import mongoose from "mongoose";
 import { InvoicePaymentModel } from "../models/invoice-payment.model";
+import { UserPreferencesModel } from "../models/user-preferences.model";
 
 import {
   createInvoice,
@@ -427,8 +428,11 @@ export async function createInvoiceForOwner(
   ownerId: string,
   input: CreateInvoiceInput,
 ) {
-  const shop =
-    await getShopForOwner(ownerId);
+  const [shop, userPreferences] = await Promise.all([
+    getShopForOwner(ownerId),
+    UserPreferencesModel.findOne({ userId: ownerId, role: "shopkeeper" }).lean(),
+  ]);
+  const includeStandardTerms = userPreferences?.preferences?.invoiceTerms !== false;
 
   const customer =
     await findCustomerById(input.customerId);
@@ -653,6 +657,8 @@ export async function createInvoiceForOwner(
 
                 amountDue:
                   paymentState.amountDue,
+
+                includeStandardTerms,
 
                 ...(input.notes?.trim() && {
                   notes:
