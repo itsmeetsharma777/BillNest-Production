@@ -115,11 +115,6 @@ export default function RoleAuthPage({
       ? "/shopkeeper/register"
       : "/customer/register";
 
-  const dashboardPath =
-    role === "shopkeeper"
-      ? "/shopkeeper"
-      : "/customer";
-
   const [name, setName] =
     useState("");
 
