@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate, preferenceDateTime as formatDateTime } from "@/lib/preference-formatters";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -148,51 +149,6 @@ function getGreeting() {
   }
 
   return "Good evening";
-}
-
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
-function formatDate(value?: string | null) {
-  if (!value) {
-    return "—";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(date);
-}
-
-function formatDateTime(value?: string | null) {
-  if (!value) {
-    return "—";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
 }
 
 function getStatusLabel(status: InvoiceStatus) {
