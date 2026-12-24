@@ -97,6 +97,8 @@ const invoiceSchema = new Schema(
       default: 0,
     },
 
+    includeStandardTerms: { type: Boolean, default: true },
+
     notes: {
       type: String,
       trim: true,
