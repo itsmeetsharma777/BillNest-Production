@@ -66,47 +66,44 @@ const shopkeeperCategories: Category[] = [
 ];
 
 const customerCategories: Category[] = [
-  { title: "General", description: "Account preferences.", icon: Settings2, section: { title: "General", description: "Set your everyday BillNest preferences.", fields: [
+  { title: "General", description: "Language, regional formats and account defaults.", icon: Settings2, section: { title: "General", description: "Set the everyday preferences for your customer account.", fields: [
     { key: "language", label: "Language", kind: "select", options: ["English", "Hindi"], description: "Preferred language for your account." },
     { key: "dateFormat", label: "Date format", kind: "select", options: ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], description: "Choose how dates are displayed." },
     { key: "timeFormat", label: "Time format", kind: "select", options: ["12-hour", "24-hour"], description: "Choose how times are displayed." },
-    { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display preference only; it does not convert amounts charged by a shop." },
-    { key: "defaultLandingPage", label: "Default landing page", kind: "select", options: ["Dashboard", "My Purchases", "My Bills", "Warranties"], description: "Choose the page to open when you enter your account." },
-    { key: "layoutDensity", label: "Layout density", kind: "select", options: ["Comfortable", "Compact"] },
+    { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display style only. It does not convert the amount charged by a shop." },
+    { key: "defaultLandingPage", label: "Default landing page", kind: "select", options: ["Dashboard", "My Purchases", "My Bills", "Warranties"], description: "Choose which customer page opens after sign-in." },
+    { key: "layoutDensity", label: "Layout density", kind: "select", options: ["Comfortable", "Compact"], description: "Choose the spacing used across your portal." },
   ]}},
-  { title: "Appearance", description: "Make BillNest feel like your space.", icon: Palette },
-  { title: "Personalization", description: "Customize your customer dashboard.", icon: SlidersHorizontal, section: { title: "Personalization", description: "Choose your preferred bill presentation.", fields: [
-    { key: "invoiceView", label: "Default bill view", kind: "select", options: ["Detailed", "Compact"] },
-    { key: "invoiceDownload", label: "Download format", kind: "select", options: ["PDF", "Original document when available"] },
+  { title: "Appearance", description: "Choose a theme and colour palette for your portal.", icon: Palette },
+  { title: "Personalization", description: "Choose what you see first on your customer dashboard.", icon: SlidersHorizontal, section: { title: "Personalization", description: "Personalize the customer dashboard without changing invoice records.", fields: [
+    { key: "customerDashboardSummary", label: "Show purchase and warranty summary", kind: "toggle", description: "Show summary cards on your dashboard." },
+    { key: "customerRecentActivity", label: "Show recent activity", kind: "toggle", description: "Show your latest purchases and account activity." },
   ]}},
-  { title: "Notifications", description: "Warranty, invoice and payment alerts.", icon: Bell, section: { title: "Notifications", description: "Choose which customer updates you receive.", fields: [
+  { title: "Notifications", description: "Choose which account updates you want to receive.", icon: Bell, section: { title: "Notifications", description: "Manage customer-facing notification preferences.", fields: [
     { key: "notifyInvoice", label: "Bill and invoice updates", kind: "toggle" },
-    { key: "notifyPaymentReminder", label: "Payment reminders", kind: "toggle" },
+    { key: "notifyPayment", label: "Payment status updates", kind: "toggle" },
     { key: "notifyWarranty", label: "Warranty expiry alerts", kind: "toggle" },
     { key: "notifyUpload", label: "Bill upload and OCR status", kind: "toggle" },
-    { key: "notifySystem", label: "System announcements", kind: "toggle" },
+    { key: "notifySystem", label: "Important account announcements", kind: "toggle" },
   ]}},
-  { title: "Privacy & Security", description: "Privacy controls and account preferences.", icon: Shield, section: { title: "Privacy & Security", description: "Control privacy-related preferences.", fields: [
-    { key: "personalizedNotices", label: "Allow personalized in-app notices", kind: "toggle" },
+  { title: "Privacy & Security", description: "Understand how your customer account data is handled.", icon: Shield, section: { title: "Privacy & Security", description: "Your account is protected by sign-in authentication. Personal information and purchase records are shown only within your authenticated customer account.", fields: [] }},
+  { title: "Data & Export", description: "Choose a format for a copy of your customer records.", icon: Download, section: { title: "Data & Export", description: "Choose your preferred format when exporting customer purchase and warranty records.", fields: [
+    { key: "dataExportFormat", label: "Preferred export format", kind: "select", options: ["CSV", "JSON"], description: "Choose CSV for spreadsheets or JSON for structured data." },
   ]}},
-  { title: "Data & Export", description: "Choose a preferred data export format.", icon: Download, section: { title: "Data & Export", description: "Choose the preferred export format.", fields: [
-    { key: "dataExportFormat", label: "Preferred export format", kind: "select", options: ["JSON", "CSV"] },
-  ]}},
-  { title: "Invoices", description: "Bill display and download preferences.", icon: FileText, section: { title: "Invoices", description: "Customize how bills are displayed and downloaded.", fields: [
+  { title: "Invoices", description: "Set how your bills are displayed and downloaded.", icon: FileText, section: { title: "Invoices", description: "These preferences affect the customer-facing invoice view and available downloads.", fields: [
     { key: "invoiceView", label: "Default bill view", kind: "select", options: ["Detailed", "Compact"] },
     { key: "invoiceDownload", label: "Download format", kind: "select", options: ["PDF", "Original document when available"] },
   ]}},
-  { title: "Payments", description: "Payment reminder preferences.", icon: Wallet, section: { title: "Payments", description: "Manage payment reminders.", fields: [
-    { key: "notifyPaymentReminder", label: "Payment reminders", kind: "toggle" },
+  { title: "Payments", description: "Choose how payment history and receipts are presented.", icon: Wallet, section: { title: "Payments", description: "Customize the way your payment records and receipts are presented.", fields: [
+    { key: "paymentHistoryView", label: "Payment history view", kind: "select", options: ["Detailed", "Compact"] },
+    { key: "paymentReceiptFormat", label: "Receipt download format", kind: "select", options: ["PDF"] },
   ]}},
-  { title: "Warranty", description: "Warranty reminder timing and alerts.", icon: Award, section: { title: "Warranty", description: "Choose when you want warranty reminders.", fields: [
+  { title: "Warranty", description: "Choose when you want warranty expiry reminders.", icon: Award, section: { title: "Warranty", description: "Control the timing and display of warranty reminders.", fields: [
     { key: "warrantyReminderTiming", label: "Remind me before expiry", kind: "select", options: ["7 days", "15 days", "30 days"] },
     { key: "warrantyAlerts", label: "Enable warranty reminders", kind: "toggle" },
   ]}},
-  { title: "Shop / Account", description: "Personal details, contact information and address.", icon: CircleUserRound, routeTo: "/customer/settings?section=account" },
-  { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest account.", fields: [
-    { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
-  ]}},
+  { title: "My Account", description: "Your personal details, contact information and address.", icon: CircleUserRound, routeTo: "/customer/settings?section=account" },
+  { title: "Help & Support", description: "Find help and support resources for your customer account.", icon: HelpCircle, section: { title: "Help & Support", description: "For help with bills, payments, purchases or warranties, contact the shop shown on the relevant invoice. Keep your invoice number ready when requesting assistance.", fields: [] }},
 ];
 
 const defaults: Record<string, string | boolean> = {
