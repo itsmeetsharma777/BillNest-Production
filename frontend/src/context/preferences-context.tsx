@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useAuth } from "./AuthContext";
 
 export type BillNestPreferences = {
   language: "English" | "Hindi";
@@ -81,9 +80,10 @@ type PreferencesContextValue = {
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const { user, isLoading: authLoading } = useAuth();
   const [preferences, setPreferences] = useState<BillNestPreferences>(defaults);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => { setLoading(false); }, []);
 
   useEffect(() => {
     const isHindi = preferences.language === "Hindi";
@@ -92,7 +92,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.dateFormat = preferences.dateFormat;
     document.documentElement.dataset.timeFormat = preferences.timeFormat;
     document.documentElement.dataset.currency = preferences.currency;
-    if (!isHindi) return;
+    if (!isHindi) { applyEnglishTranslations(); return; }
     applyHindiTranslations();
     const observer = new MutationObserver((records) => {
       for (const record of records) {
