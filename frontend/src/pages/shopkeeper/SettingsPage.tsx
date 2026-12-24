@@ -887,6 +887,7 @@ export default function SettingsPage() {
         </div>
       )}
 
+      {isBusinessSettingsView ? (
       <form
         onSubmit={handleSubmit}
         className="space-y-6"
@@ -1315,7 +1316,7 @@ export default function SettingsPage() {
         </Card>
         )}
       </form>
-      {!isBusinessSettingsView && <PreferencesPanel role="shopkeeper" />}
+      ) : <PreferencesPanel role="shopkeeper" /> }
     </div>
   );
 }
