@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate } from "@/lib/preference-formatters";
 import {
   BarChart3,
   CalendarDays,
@@ -126,32 +127,6 @@ interface ReportsResponse {
   message?: string;
 }
 
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(Number(value) || 0);
-}
-
-function formatCompactCurrency(value: number) {
-  const amount = Number(value) || 0;
-
-  if (amount >= 10000000) {
-    return `₹${(amount / 10000000).toFixed(1)}Cr`;
-  }
-
-  if (amount >= 100000) {
-    return `₹${(amount / 100000).toFixed(1)}L`;
-  }
-
-  if (amount >= 1000) {
-    return `₹${(amount / 1000).toFixed(1)}K`;
-  }
-
-  return `₹${Math.round(amount)}`;
-}
-
 function formatNumber(value: number) {
   return new Intl.NumberFormat("en-IN").format(
     Number(value) || 0,
@@ -164,24 +139,6 @@ function formatPaymentMethod(value: string) {
     .replace(/\b\w/g, (letter) =>
       letter.toUpperCase(),
     );
-}
-
-function formatDate(value: string | null) {
-  if (!value) {
-    return "—";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 }
 
 function formatShortDate(value: string) {
