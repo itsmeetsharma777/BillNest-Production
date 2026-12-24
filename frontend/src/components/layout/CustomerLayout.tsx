@@ -23,7 +23,6 @@ import {
 
 import BillNestLogo from "@/components/branding/BillNestLogo";
 import { Button } from "@/components/ui/button";
-import { ThemeSelector } from "@/components/common/theme-selector";
 import { useAuth } from "@/context/AuthContext";
 
 const navigation = [
@@ -417,11 +416,7 @@ export function CustomerLayout() {
                   Notifications
                 </span>
 
-              </Button>
-
-              <ThemeSelector />
-
-            </div>
+              </Button></div>
 
           </header>
 
