@@ -846,24 +846,12 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
-      <div className="mb-6">
-        <Badge
-          variant="secondary"
-          className="mb-3"
-        >
-          Business Settings
-        </Badge>
-
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Shop Settings
-        </h1>
-
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Manage the business information
-          that appears across your invoices,
-          warranties and customer records.
-        </p>
-      </div>
+      {isBusinessSettingsView && <div className="mb-6">
+        <button type="button" onClick={() => { window.location.href = "/shopkeeper/settings"; }} className="mb-3 text-sm text-muted-foreground hover:text-foreground">← All settings</button>
+        <Badge variant="secondary" className="mb-3">Business Settings</Badge>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Shop / Account</h1>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Manage the business information that appears across your invoices, warranties and customer records.</p>
+      </div>}
 
       {error && (
         <div
