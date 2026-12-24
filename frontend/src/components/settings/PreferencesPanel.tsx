@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Bell, Check, ChevronRight, CircleUserRound, Download, FileText, HelpCircle,
   Loader2, Palette, Settings2, Shield, SlidersHorizontal, Store, Trash2, Wallet,
-  Award, Save, Sun, Moon, Monitor, Sparkles,
+  Award, Save, Sun, Moon, Monitor,
 } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
 
@@ -110,17 +110,23 @@ const defaults: Record<string, string | boolean> = {
   warrantyReminderTiming: "30 days", warrantyAlerts: true, dataExportFormat: "JSON", personalizedNotices: true,
 };
 
-const presets = [
-  { name: "BillNest Blue", primary: "#3b82f6", background: "#09090b", surface: "#18181b", mode: "dark" as const },
-  { name: "Emerald", primary: "#10b981", background: "#07130f", surface: "#10231b", mode: "dark" as const },
-  { name: "Rose", primary: "#f43f5e", background: "#fff1f2", surface: "#ffe4e6", mode: "light" as const },
-  { name: "Violet", primary: "#8b5cf6", background: "#0e0b18", surface: "#1c1630", mode: "dark" as const },
-];
+const palettes = [
+  { name: "Ocean Breeze", description: "Calm blue and airy surfaces", primary: "#2878d0", background: "#f1f7ff", surface: "#ffffff", mode: "light" as const },
+  { name: "Sage Garden", description: "Soft green, natural and balanced", primary: "#39856a", background: "#f1f8f3", surface: "#ffffff", mode: "light" as const },
+  { name: "Lavender Dream", description: "Gentle violet with a soft finish", primary: "#8662c7", background: "#f7f3ff", surface: "#ffffff", mode: "light" as const },
+  { name: "Peach Blossom", description: "Warm peach with coral accents", primary: "#d96b55", background: "#fff5ef", surface: "#ffffff", mode: "light" as const },
+  { name: "Classic Sand", description: "Warm neutral tones, easy on the eyes", primary: "#9a7445", background: "#f7f4ed", surface: "#fffdf8", mode: "light" as const },
+  { name: "Midnight Ocean", description: "Deep navy with electric blue", primary: "#4d91ff", background: "#081426", surface: "#11233d", mode: "dark" as const },
+  { name: "Forest Night", description: "Rich forest green and mint", primary: "#35c995", background: "#071a15", surface: "#102b22", mode: "dark" as const },
+  { name: "Royal Amethyst", description: "Deep violet with bright lavender", primary: "#a78bfa", background: "#171126", surface: "#261b3b", mode: "dark" as const },
+  { name: "Graphite", description: "Minimal charcoal with cool silver", primary: "#a8b4c7", background: "#11151c", surface: "#202833", mode: "dark" as const },
+  { name: "Sunset Ember", description: "Warm plum with vivid orange", primary: "#fb9365", background: "#21131a", surface: "#35202a", mode: "dark" as const },
+] as const;
 
 export default function PreferencesPanel({ role }: { role: "shopkeeper" | "customer" }) {
   const categories = role === "shopkeeper" ? shopkeeperCategories : customerCategories;
   const navigate = useNavigate();
-  const { theme, setTheme, customThemes, activeCustomThemeId, saveCustomTheme, applyCustomTheme, deleteCustomTheme } = useTheme();
+  const { theme, setTheme, customThemes, activeCustomThemeId, saveCustomTheme, applyCustomTheme } = useTheme();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [customThemeName, setCustomThemeName] = useState("");
   const [customThemeMode, setCustomThemeMode] = useState<"light" | "dark">("dark");
@@ -211,29 +217,48 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
             </div>
           </section>
           <section>
-            <h4 className="font-semibold">Preset themes</h4><p className="mt-1 text-sm text-muted-foreground">Apply a ready-made color palette.</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {presets.map((preset) => <button key={preset.name} type="button" onClick={() => { saveCustomTheme(preset); setSuccess(`${preset.name} theme applied.`); }} className="flex items-center gap-3 rounded-xl border p-3 text-left hover:bg-muted">
-                <span className="flex size-10 shrink-0 overflow-hidden rounded-lg border"><span className="w-1/2" style={{ background: preset.background }}/><span className="w-1/2" style={{ background: preset.primary }}/></span><span className="min-w-0"><span className="block text-sm font-medium">{preset.name}</span><span className="block text-xs text-muted-foreground">{preset.mode === "dark" ? "Dark palette" : "Light palette"}</span></span><Sparkles className="ml-auto size-4 text-muted-foreground"/></button>)}
+            <h4 className="font-semibold">Light colour palettes</h4>
+            <p className="mt-1 text-sm text-muted-foreground">Five bright, comfortable palettes with different moods.</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {palettes.filter((palette) => palette.mode === "light").map((palette) => {
+                const saved = customThemes.find((item) => item.name === palette.name);
+                const selected = Boolean(saved && activeCustomThemeId === saved.id);
+                return <button key={palette.name} type="button" onClick={() => {
+                  if (saved) applyCustomTheme(saved.id);
+                  else saveCustomTheme(palette);
+                  setSuccess(`${palette.name} palette applied.`);
+                }} aria-pressed={selected} className={`group flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-colors hover:bg-muted/50 ${selected ? "border-primary bg-primary/5" : "border-border"}`}>
+                  <span className="flex h-11 w-12 shrink-0 overflow-hidden rounded-lg border">
+                    <span className="w-1/2" style={{ background: palette.background }}/>
+                    <span className="w-1/2" style={{ background: palette.primary }}/>
+                  </span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{palette.name}</span><span className="block truncate text-xs text-muted-foreground">{palette.description}</span></span>
+                  {selected && <Check className="size-4 shrink-0 text-primary"/>}
+                </button>;
+              })}
             </div>
           </section>
           <section>
-            <h4 className="font-semibold">Custom themes</h4><p className="mt-1 text-sm text-muted-foreground">Create a theme, preview it, and apply it. Themes are saved in this browser.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" onClick={() => applyCustomTheme(null)} className="rounded-lg border px-3 py-2 text-sm">Use standard theme</button>
-              {customThemes.map((item) => <div key={item.id} className="flex items-center gap-1 rounded-lg border p-1">
-                <button type="button" onClick={() => applyCustomTheme(item.id)} aria-pressed={activeCustomThemeId === item.id} className="rounded-md px-3 py-1.5 text-sm" style={{ backgroundColor: item.background, color: item.primary, border: "1px solid " + item.primary }}>{item.name}</button>
-                <button type="button" onClick={() => deleteCustomTheme(item.id)} aria-label={"Delete " + item.name} className="rounded-md p-2 text-muted-foreground hover:text-destructive"><Trash2 className="size-3.5"/></button>
-              </div>)}
+            <h4 className="font-semibold">Dark colour palettes</h4>
+            <p className="mt-1 text-sm text-muted-foreground">Five rich, low-light palettes for a more personal workspace.</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {palettes.filter((palette) => palette.mode === "dark").map((palette) => {
+                const saved = customThemes.find((item) => item.name === palette.name);
+                const selected = Boolean(saved && activeCustomThemeId === saved.id);
+                return <button key={palette.name} type="button" onClick={() => {
+                  if (saved) applyCustomTheme(saved.id);
+                  else saveCustomTheme(palette);
+                  setSuccess(`${palette.name} palette applied.`);
+                }} aria-pressed={selected} className={`group flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-colors hover:bg-muted/50 ${selected ? "border-primary bg-primary/5" : "border-border"}`}>
+                  <span className="flex h-11 w-12 shrink-0 overflow-hidden rounded-lg border">
+                    <span className="w-1/2" style={{ background: palette.background }}/>
+                    <span className="w-1/2" style={{ background: palette.primary }}/>
+                  </span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{palette.name}</span><span className="block truncate text-xs text-muted-foreground">{palette.description}</span></span>
+                  {selected && <Check className="size-4 shrink-0 text-primary"/>}
+                </button>;
+              })}
             </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="space-y-1.5 text-sm">Theme name<input value={customThemeName} onChange={(e) => setCustomThemeName(e.target.value)} maxLength={32} placeholder="Midnight Blue" className="h-10 w-full rounded-lg border bg-background px-3"/></label>
-              <label className="space-y-1.5 text-sm">Base mode<select value={customThemeMode} onChange={(e) => setCustomThemeMode(e.target.value as "light" | "dark")} className="h-10 w-full rounded-lg border bg-background px-3"><option value="dark">Dark</option><option value="light">Light</option></select></label>
-              <label className="space-y-1.5 text-sm">Primary / accent color<input type="color" value={customPrimary} onChange={(e) => setCustomPrimary(e.target.value)} className="h-10 w-full rounded-lg border bg-background p-1"/></label>
-              <label className="space-y-1.5 text-sm">Background color<input type="color" value={customBackground} onChange={(e) => setCustomBackground(e.target.value)} className="h-10 w-full rounded-lg border bg-background p-1"/></label>
-              <label className="space-y-1.5 text-sm">Surface color<input type="color" value={customSurface} onChange={(e) => setCustomSurface(e.target.value)} className="h-10 w-full rounded-lg border bg-background p-1"/></label>
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-3"><div className="flex h-12 flex-1 items-center gap-3 rounded-xl border p-2" style={{ background: customBackground, color: customPrimary }}><span className="size-5 rounded-md" style={{ background: customPrimary }}/><span className="text-sm font-semibold">{customThemeName.trim() || "Live theme preview"}</span><span className="ml-auto rounded-md px-2 py-1 text-xs" style={{ background: customSurface }}>Surface</span></div><button type="button" disabled={!customThemeName.trim()} onClick={() => { saveCustomTheme({ name: customThemeName.trim(), mode: customThemeMode, primary: customPrimary, background: customBackground, surface: customSurface }); setCustomThemeName(""); setSuccess("Custom theme created and applied."); }} className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-40">Create & apply</button></div>
           </section>
         </div> : activeSection ? <div className="space-y-4">
           {activeSection.fields.map((field) => <div key={field.key} className="flex items-center justify-between gap-4 border-b pb-4 last:border-0 last:pb-0">
