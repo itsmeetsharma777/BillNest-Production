@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
   PackageSearch,
   PanelLeftClose,
   PanelLeftOpen,
@@ -19,7 +18,6 @@ import {
   Search,
   Settings,
   ShieldCheck,
-  Sun,
   Users,
   X,
 } from "lucide-react";
@@ -33,7 +31,6 @@ import {
 
 import BillNestLogo from "@/components/branding/BillNestLogo";
 import { useAuth } from "@/context/AuthContext";
-import { useTheme } from "@/context/theme-context";
 
 interface NavigationItem {
   label: string;
@@ -131,12 +128,7 @@ export function ShopkeeperLayout() {
     logout,
   } = useAuth();
 
-  const {
-    theme,
-    setTheme,
-  } = useTheme();
-
-  const location =
+const location =
     useLocation();
 
   const navigate =
@@ -232,28 +224,6 @@ export function ShopkeeperLayout() {
         },
       );
     };
-
-  const cycleTheme = () => {
-    if (
-      theme ===
-      "light"
-    ) {
-      setTheme("dark");
-
-      return;
-    }
-
-    if (
-      theme ===
-      "dark"
-    ) {
-      setTheme("system");
-
-      return;
-    }
-
-    setTheme("light");
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -640,30 +610,7 @@ export function ShopkeeperLayout() {
               {searchLoading ? <p className="px-3 py-4 text-center text-sm text-muted-foreground">Searching BillNest...</p> : searchResults.length ? searchResults.map((result) => <button key={result.type + ":" + result.id} type="button" onClick={() => { setSearchOpen(false); setGlobalSearch(""); navigate(result.href); }} className="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-accent"><span className="mt-0.5 rounded-md bg-primary/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">{result.type}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{result.title}</span><span className="block truncate text-xs text-muted-foreground">{result.subtitle}</span></span></button>) : <p className="px-3 py-4 text-center text-sm text-muted-foreground">No matching records found.</p>}
             </div>}
           </div>
-          <div className="flex items-center gap-1 sm:gap-2">
-
-            {/* ================================================= */}
-            {/* THEME                                               */}
-            {/* ================================================= */}
-
-            <button
-              type="button"
-              onClick={
-                cycleTheme
-              }
-              className="rounded-xl p-2.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              aria-label={`Current theme: ${theme}. Change theme`}
-              title={`Theme: ${theme}`}
-            >
-              {theme ===
-              "dark" ? (
-                <Moon className="size-[18px]" />
-              ) : (
-                <Sun className="size-[18px]" />
-              )}
-            </button>
-
-            {/* ================================================= */}
+          <div className="flex items-center gap-1 sm:gap-2">{/* ================================================= */}
             {/* NOTIFICATIONS                                       */}
             {/* ================================================= */}
 
