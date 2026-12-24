@@ -5,6 +5,7 @@ import {
   Save,
   UserRound,
 } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import {
   useEffect,
   useRef,
@@ -127,8 +128,8 @@ function normalizePhone(value: string) {
 }
 
 export default function CustomerSettingsPage() {
-  const settingsSectionParam = new URLSearchParams(window.location.search).get("section");
-  const isAccountSettingsView = settingsSectionParam === "account";
+  const [settingsParams] = useSearchParams();
+  const isAccountSettingsView = settingsParams.get("section") === "account";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
