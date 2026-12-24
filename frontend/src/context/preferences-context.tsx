@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useAuth } from "./AuthContext";
 
 export type BillNestPreferences = {
   language: "English" | "Hindi";
@@ -28,11 +29,15 @@ type PreferencesContextValue = {
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
+  const { user, isLoading: authLoading } = useAuth();
   const [preferences, setPreferences] = useState<BillNestPreferences>(defaults);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) { setPreferences(defaults); setLoading(false); return; }
     let active = true;
+    setLoading(true);
     fetch(`${API_URL}/user-preferences`, { credentials: "include" })
       .then(async (response) => {
         if (!response.ok) return;
@@ -43,12 +48,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       .catch(() => undefined)
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [user?.id, authLoading]);
 
   useEffect(() => {
     document.documentElement.lang = preferences.language === "Hindi" ? "hi" : "en";
     document.documentElement.dataset.layoutDensity = preferences.layoutDensity.toLowerCase();
-  }, [preferences.language, preferences.layoutDensity]);
+    document.documentElement.dataset.dateFormat = preferences.dateFormat;
+    document.documentElement.dataset.timeFormat = preferences.timeFormat;
+    document.documentElement.dataset.currency = preferences.currency;
+  }, [preferences.language, preferences.layoutDensity, preferences.dateFormat, preferences.timeFormat, preferences.currency]);
 
   const savePreferences = useCallback(async (patch: Partial<BillNestPreferences>) => {
     const next = { ...preferences, ...patch };
