@@ -845,7 +845,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
+    <div className="w-full min-w-0 p-4 sm:p-6 lg:p-8">
       {isBusinessSettingsView && <div className="mb-6">
         <button type="button" onClick={() => { window.location.href = "/shopkeeper/settings"; }} className="mb-3 text-sm text-muted-foreground hover:text-foreground">← All settings</button>
         <Badge variant="secondary" className="mb-3">Business Settings</Badge>
