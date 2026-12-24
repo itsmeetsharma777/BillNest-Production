@@ -369,12 +369,7 @@ export default function RoleAuthPage({
 
         await refreshUser();
 
-        navigate(
-          dashboardPath,
-          {
-            replace: true,
-          },
-        );
+        navigate("/", { replace: true });
 
         return;
       }
