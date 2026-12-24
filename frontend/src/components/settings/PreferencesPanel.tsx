@@ -15,12 +15,16 @@ type Category = { title: string; description: string; icon: typeof Settings2; se
 
 const shopkeeperCategories: Category[] = [
   { title: "General", description: "Shop preferences and everyday defaults.", icon: Settings2, section: { title: "General", description: "Set common defaults for your BillNest workspace.", fields: [
+    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi", "Punjabi"], description: "Preferred language for your workspace." },
+    { key: "dateFormat", label: "Date format", kind: "select", options: ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], description: "Choose how dates are displayed." },
+    { key: "timeFormat", label: "Time format", kind: "select", options: ["12-hour", "24-hour"], description: "Choose how times are displayed." },
+    { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display preference only; existing invoice amounts and GST calculations are not converted." },
+    { key: "defaultLandingPage", label: "Default landing page", kind: "select", options: ["Dashboard", "Customers", "Products", "Invoices", "Inventory"], description: "Choose the page to open when you enter your workspace." },
     { key: "layoutDensity", label: "Layout density", kind: "select", options: ["Comfortable", "Compact"] },
     { key: "invoiceTerms", label: "Include standard terms & conditions", kind: "toggle" },
   ]}},
   { title: "Appearance", description: "Make BillNest feel like your workspace.", icon: Palette },
   { title: "Personalization", description: "Tune your dashboard and workflow.", icon: SlidersHorizontal, section: { title: "Personalization", description: "Choose how your workspace is presented.", fields: [
-    { key: "layoutDensity", label: "Dashboard density", kind: "select", options: ["Comfortable", "Compact"] },
     { key: "stockTracking", label: "Show stock movement tracking", kind: "toggle" },
   ]}},
   { title: "Notifications", description: "Invoice, stock, payment and warranty alerts.", icon: Bell, section: { title: "Notifications", description: "Choose the in-app alerts you receive.", fields: [
@@ -62,6 +66,11 @@ const shopkeeperCategories: Category[] = [
 
 const customerCategories: Category[] = [
   { title: "General", description: "Account preferences.", icon: Settings2, section: { title: "General", description: "Set your everyday BillNest preferences.", fields: [
+    { key: "language", label: "Language", kind: "select", options: ["English", "Hindi", "Punjabi"], description: "Preferred language for your account." },
+    { key: "dateFormat", label: "Date format", kind: "select", options: ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], description: "Choose how dates are displayed." },
+    { key: "timeFormat", label: "Time format", kind: "select", options: ["12-hour", "24-hour"], description: "Choose how times are displayed." },
+    { key: "currency", label: "Display currency", kind: "select", options: ["INR (₹)", "USD ($)", "EUR (€)", "GBP (£)"], description: "Display preference only; it does not convert amounts charged by a shop." },
+    { key: "defaultLandingPage", label: "Default landing page", kind: "select", options: ["Dashboard", "My Purchases", "My Bills", "Warranties"], description: "Choose the page to open when you enter your account." },
     { key: "layoutDensity", label: "Layout density", kind: "select", options: ["Comfortable", "Compact"] },
   ]}},
   { title: "Appearance", description: "Make BillNest feel like your space.", icon: Palette },
@@ -108,6 +117,8 @@ const defaults: Record<string, string | boolean> = {
   theme: "System", layoutDensity: "Comfortable", integrationRazorpay: true, integrationWhatsapp: true, integrationOcr: true,
   notifyPaymentReminder: true, notifyUpload: true, invoiceView: "Detailed", invoiceDownload: "PDF",
   warrantyReminderTiming: "30 days", warrantyAlerts: true, dataExportFormat: "JSON", personalizedNotices: true,
+  language: "English", dateFormat: "DD/MM/YYYY", timeFormat: "12-hour", currency: "INR (₹)",
+  defaultLandingPage: "Dashboard",
 };
 
 const palettes = [
