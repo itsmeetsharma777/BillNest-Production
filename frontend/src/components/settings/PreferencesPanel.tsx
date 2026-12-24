@@ -6,6 +6,7 @@ import {
   Award, Save, Sun, Moon, Monitor,
 } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
+import { usePreferences } from "@/context/preferences-context";
 
 const API_URL = import.meta.env.PROD ? "/api" : (import.meta.env.VITE_API_URL ?? "http://localhost:5001/api");
 
@@ -138,6 +139,7 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
   const categories = role === "shopkeeper" ? shopkeeperCategories : customerCategories;
   const navigate = useNavigate();
   const { theme, setTheme, customThemes, activeCustomThemeId, saveCustomTheme, applyCustomTheme } = useTheme();
+  const { savePreferences } = usePreferences();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string | boolean>>(defaults);
   const [loading, setLoading] = useState(true);
@@ -176,17 +178,16 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
     if (!activeSection) return;
     setSaving(true); setError(""); setSuccess("");
     try {
-      const response = await fetch(`${API_URL}/user-preferences`, {
-        method: "PATCH", credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ preferences: Object.fromEntries(categories.flatMap((category) => (category.section?.fields ?? []).map((field) => [field.key, values[field.key] ?? defaults[field.key]]))) }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message ?? "Unable to save preferences.");
-      setValues((current) => ({ ...current, ...(result.data ?? categoryValues) }));
-      setSuccess(`${activeCategory} settings saved.`);
-    } catch (e) { setError(e instanceof Error ? e.message : "Unable to save preferences."); }
-    finally { setSaving(false); }
+      const preferences = Object.fromEntries(
+        categories.flatMap((category) => (category.section?.fields ?? []).map((field) => [field.key, values[field.key] ?? defaults[field.key]]))
+      );
+      await savePreferences(preferences);
+      setSuccess(`${activeCategory} settings saved and applied.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to save preferences.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (loading) return <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin"/>Loading settings…</div>;
