@@ -54,7 +54,7 @@ const shopkeeperCategories: Category[] = [
     { key: "warrantyExpiryAlerts", label: "Warranty expiry notifications", kind: "toggle" },
     { key: "warrantyTerms", label: "Include default warranty terms", kind: "toggle" },
   ]}},
-  { title: "Shop / Account", description: "Business profile, GST details, contact information and address.", icon: Store, routeTo: "/shopkeeper/settings?step=business" },
+  { title: "Shop / Account", description: "Shop name, GST details, contact information and business address.", icon: Store, routeTo: "/shopkeeper/settings?step=business" },
   { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest workspace.", fields: [
     { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
   ]}},
@@ -93,7 +93,7 @@ const customerCategories: Category[] = [
     { key: "warrantyReminderTiming", label: "Remind me before expiry", kind: "select", options: ["7 days", "15 days", "30 days"] },
     { key: "warrantyAlerts", label: "Enable warranty reminders", kind: "toggle" },
   ]}},
-  { title: "Shop / Account", description: "Personal profile, contact information and address.", icon: CircleUserRound, routeTo: "/customer/settings?section=account" },
+  { title: "Shop / Account", description: "Personal details, contact information and address.", icon: CircleUserRound, routeTo: "/customer/settings?section=account" },
   { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest account.", fields: [
     { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
   ]}},
