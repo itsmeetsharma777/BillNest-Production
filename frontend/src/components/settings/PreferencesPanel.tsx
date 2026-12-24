@@ -54,8 +54,7 @@ const shopkeeperCategories: Category[] = [
     { key: "warrantyExpiryAlerts", label: "Warranty expiry notifications", kind: "toggle" },
     { key: "warrantyTerms", label: "Include default warranty terms", kind: "toggle" },
   ]}},
-  { title: "Business Information", description: "Shop name, GST details and contact information.", icon: Store, routeTo: "/shopkeeper/settings?step=business" },
-  { title: "Business Address", description: "Shop address used on invoices and business records.", icon: Store, routeTo: "/shopkeeper/settings?step=address" },
+  { title: "Shop / Account", description: "Business profile, GST details, contact information and address.", icon: Store, routeTo: "/shopkeeper/settings?step=business" },
   { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest workspace.", fields: [
     { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
   ]}},
@@ -94,9 +93,7 @@ const customerCategories: Category[] = [
     { key: "warrantyReminderTiming", label: "Remind me before expiry", kind: "select", options: ["7 days", "15 days", "30 days"] },
     { key: "warrantyAlerts", label: "Enable warranty reminders", kind: "toggle" },
   ]}},
-  { title: "Shop / Account", description: "Personal profile and contact information.", icon: CircleUserRound, section: { title: "Shop / Account", description: "Your profile and address are managed in the Account Settings form above.", fields: [
-    { key: "personalizedNotices", label: "Show account tips", kind: "toggle" },
-  ]}},
+  { title: "Shop / Account", description: "Personal profile, contact information and address.", icon: CircleUserRound, routeTo: "/customer/settings?section=account" },
   { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest account.", fields: [
     { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
   ]}},
@@ -182,19 +179,19 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
 
   if (loading) return <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin"/>Loading settings…</div>;
 
-  return <div className="mt-8 space-y-5">
+  return <div className="mx-auto w-full max-w-4xl space-y-7 py-4 sm:py-8">
     <header>
-      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">BillNest · Settings</div>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight">Settings</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Manage your {role === "shopkeeper" ? "business workspace" : "customer account"} preferences.</p>
+      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">BILLNEST · SETTINGS</div>
+      <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Settings</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Manage your {role === "shopkeeper" ? "business workspace" : "customer account"} preferences.</p>
     </header>
 
-    <main className="min-w-0 rounded-2xl border bg-card p-5 sm:p-6">
+    <main className="min-w-0">
         {!activeEntry ? <div>
-          <div className="mb-6 border-b pb-5"><h3 className="text-xl font-semibold">All settings</h3><p className="mt-1 text-sm text-muted-foreground">Choose a category to view its full settings.</p></div>
-          <div className="divide-y rounded-xl border">
-            {categories.map((category) => { const Icon = category.icon; return <button key={category.title} type="button" onClick={() => { if (category.routeTo) { navigate(category.routeTo); return; } setActiveCategory(category.title); setError(""); setSuccess(""); }} className="group flex w-full items-center gap-4 px-4 py-4 text-left transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-primary/5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="size-4"/></span><span className="min-w-0 flex-1"><span className="block font-medium">{category.title}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{category.description}</span></span><ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"/>
+          <div className="mb-3 border-b pb-5"><h3 className="text-lg font-semibold">All settings</h3><p className="mt-1 text-sm text-muted-foreground">Choose a category to view its settings.</p></div>
+          <div className="divide-y divide-border/70">
+            {categories.map((category) => { const Icon = category.icon; return <button key={category.title} type="button" onClick={() => { if (category.routeTo) { navigate(category.routeTo); return; } setActiveCategory(category.title); setError(""); setSuccess(""); }} className="group flex w-full items-center gap-5 px-1 py-6 text-left transition-colors hover:bg-muted/30 sm:py-7">
+              <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground sm:size-12"><Icon className="size-6 sm:size-7"/></span><span className="min-w-0 flex-1"><span className="block text-lg font-semibold tracking-tight sm:text-xl">{category.title}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground sm:text-base">{category.description}</span></span><ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"/>
             </button>; })}
           </div>
         </div> : <>
