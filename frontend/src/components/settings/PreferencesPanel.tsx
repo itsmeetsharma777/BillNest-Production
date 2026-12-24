@@ -163,10 +163,6 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
   const activeEntry = activeCategory ? categories.find((item) => item.title === activeCategory) : undefined;
   const activeSection = activeEntry?.section;
 
-  const categoryValues = useMemo(() => {
-    if (!activeSection) return {};
-    return Object.fromEntries(activeSection.fields.map((field) => [field.key, values[field.key] ?? defaults[field.key]]));
-  }, [activeSection, values]);
 
   function change(key: string, value: string | boolean) {
     setValues((current) => ({ ...current, [key]: value }));
