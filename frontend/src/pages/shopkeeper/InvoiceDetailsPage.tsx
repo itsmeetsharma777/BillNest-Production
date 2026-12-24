@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate, preferenceDateTime as formatDateTime } from "@/lib/preference-formatters";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -146,77 +147,6 @@ interface PaymentsResponse {
   };
 
   message?: string;
-}
-
-function formatCurrency(
-  value: number | undefined,
-) {
-  return new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    },
-  ).format(value ?? 0);
-}
-
-function formatDate(
-  value?: string,
-) {
-  if (!value) {
-    return "—";
-  }
-
-  const date =
-    new Date(value);
-
-  if (
-    Number.isNaN(
-      date.getTime(),
-    )
-  ) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    },
-  ).format(date);
-}
-
-function formatDateTime(
-  value?: string,
-) {
-  if (!value) {
-    return "—";
-  }
-
-  const date =
-    new Date(value);
-
-  if (
-    Number.isNaN(
-      date.getTime(),
-    )
-  ) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    },
-  ).format(date);
 }
 
 function normalizeStatus(
