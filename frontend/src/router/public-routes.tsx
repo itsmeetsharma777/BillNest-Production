@@ -17,9 +17,11 @@ import CustomerRegisterPage from "@/pages/customer/RegisterPage";
 import CustomerLearnMorePage from "@/pages/customer/LearnMorePage";
 
 import { useAuth } from "@/context/AuthContext";
+import { usePreferences } from "@/context/preferences-context";
 
 function PublicRootRedirect() {
   const { user, isLoading } = useAuth();
+  const { preferences, loading: preferencesLoading } = usePreferences();
 
   if (isLoading) {
     return (
@@ -38,22 +40,16 @@ function PublicRootRedirect() {
    * If an authenticated user visits "/",
    * send them to their appropriate dashboard.
    */
+  if (user && preferencesLoading) return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading your workspace…</div>;
+
   if (user?.role === "shopkeeper") {
-    return (
-      <Navigate
-        to="/shopkeeper"
-        replace
-      />
-    );
+    const shopkeeperDestinations: Record<string, string> = { Dashboard: "/shopkeeper", Customers: "/shopkeeper/customers", Products: "/shopkeeper/products", Invoices: "/shopkeeper/invoices", Inventory: "/shopkeeper/inventory/history" };
+    return <Navigate to={shopkeeperDestinations[preferences.defaultLandingPage] ?? "/shopkeeper"} replace />;
   }
 
   if (user?.role === "customer") {
-    return (
-      <Navigate
-        to="/customer"
-        replace
-      />
-    );
+    const customerDestinations: Record<string, string> = { Dashboard: "/customer", "My Purchases": "/customer/invoices", "My Bills": "/customer/bills", Warranties: "/customer/warranties" };
+    return <Navigate to={customerDestinations[preferences.defaultLandingPage] ?? "/customer"} replace />;
   }
 
   return <App />;
