@@ -217,3 +217,20 @@ textarea::placeholder {
     transparent
   );
 }
+
+/* User-selected layout density applies across both authenticated portals. */
+:root[data-layout-density="compact"] {
+  --billnest-density-scale: 0.88;
+}
+:root[data-layout-density="comfortable"] {
+  --billnest-density-scale: 1;
+}
+:root[data-layout-density="compact"] .rounded-xl,
+:root[data-layout-density="compact"] .rounded-2xl {
+  border-radius: 0.65rem;
+}
+:root[data-layout-density="compact"] table th,
+:root[data-layout-density="compact"] table td {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
