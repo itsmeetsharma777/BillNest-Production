@@ -1587,6 +1587,7 @@ function drawBottomSection(
     | string
     | null
     | undefined,
+  includeStandardTerms: boolean,
   y: number,
 ): number {
   const gap = 12;
@@ -1771,14 +1772,14 @@ function drawBottomSection(
     },
   );
 
-  const terms = [
+  const terms = includeStandardTerms ? [
     "Goods once sold will not be taken back or exchanged.",
     "Manufacturer warranty is applicable as per company policy.",
     "Bill is required for any warranty claim.",
     "Please check products at the time of delivery.",
     "Prices are subject to change without prior notice.",
     "Any dispute will be subject to applicable local jurisdiction.",
-  ];
+  ] : [];
 
   terms.forEach(
     (term, index) => {
@@ -2115,6 +2116,7 @@ export async function generateInvoicePdf(
     invoice.amountPaid,
 
     invoice.notes,
+    invoice.includeStandardTerms !== false,
 
     y,
   );
