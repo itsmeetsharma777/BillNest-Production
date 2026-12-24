@@ -7,6 +7,7 @@ import {
   Phone,
   Save,
 } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import {
   useEffect,
   useRef,
@@ -224,7 +225,7 @@ const selectClassName =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function SettingsPage() {
-  const settingsParams = new URLSearchParams(window.location.search);
+  const [settingsParams] = useSearchParams();
   const isBusinessSettingsView = settingsParams.get("section") === "account";
   const [form, setForm] =
     useState<ShopForm>(EMPTY_FORM);
