@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate } from "@/lib/preference-formatters";
 import {
   FileText,
   Search,
@@ -75,32 +76,6 @@ interface InvoicesResponse {
   };
 
   message?: string;
-}
-
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
-function formatDate(value?: string) {
-  if (!value) {
-    return "—";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 }
 
 function normalizeStatus(
