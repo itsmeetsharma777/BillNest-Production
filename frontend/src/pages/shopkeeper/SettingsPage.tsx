@@ -224,8 +224,8 @@ const selectClassName =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function SettingsPage() {
-  const settingsStepParam = new URLSearchParams(window.location.search).get("step");
-  const isBusinessSettingsView = settingsStepParam === "business" || settingsStepParam === "address";
+  const settingsParams = new URLSearchParams(window.location.search);
+  const isBusinessSettingsView = settingsParams.get("section") === "account";
   const [form, setForm] =
     useState<ShopForm>(EMPTY_FORM);
 
@@ -239,7 +239,7 @@ export default function SettingsPage() {
     useState(false);
 
   const [shopSettingsStep, setShopSettingsStep] =
-    useState<0 | 1>(() => settingsStepParam === "address" ? 1 : 0);
+    useState<0 | 1>(() => settingsParams.get("step") === "address" ? 1 : 0);
 
   const [error, setError] =
     useState("");
@@ -846,24 +846,12 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
-      <div className="mb-6">
-        <Badge
-          variant="secondary"
-          className="mb-3"
-        >
-          Business Settings
-        </Badge>
-
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Shop Settings
-        </h1>
-
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Manage the business information
-          that appears across your invoices,
-          warranties and customer records.
-        </p>
-      </div>
+      {isBusinessSettingsView && <div className="mb-6">
+        <button type="button" onClick={() => { window.location.href = "/shopkeeper/settings"; }} className="mb-3 text-sm text-muted-foreground hover:text-foreground">← All settings</button>
+        <Badge variant="secondary" className="mb-3">Business Settings</Badge>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Shop / Account</h1>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Manage the business information that appears across your invoices, warranties and customer records.</p>
+      </div>}
 
       {error && (
         <div
@@ -887,6 +875,7 @@ export default function SettingsPage() {
         </div>
       )}
 
+      {isBusinessSettingsView ? (
       <form
         onSubmit={handleSubmit}
         className="space-y-6"
@@ -1315,7 +1304,7 @@ export default function SettingsPage() {
         </Card>
         )}
       </form>
-      {!isBusinessSettingsView && <PreferencesPanel role="shopkeeper" />}
+      ) : <PreferencesPanel role="shopkeeper" /> }
     </div>
   );
 }

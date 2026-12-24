@@ -127,6 +127,8 @@ function normalizePhone(value: string) {
 }
 
 export default function CustomerSettingsPage() {
+  const settingsSectionParam = new URLSearchParams(window.location.search).get("section");
+  const isAccountSettingsView = settingsSectionParam === "account";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -601,15 +603,11 @@ export default function CustomerSettingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Settings
-        </h1>
-
-        <p className="mt-1 text-sm text-muted-foreground">
-          Manage your personal information and address.
-        </p>
-      </div>
+      {isAccountSettingsView ? <div className="mb-6">
+        <button type="button" onClick={() => { window.location.href = "/customer/settings"; }} className="mb-3 text-sm text-muted-foreground hover:text-foreground">← All settings</button>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Personal Account</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Manage your personal information and address.</p>
+      </div> : null}
 
       {error && (
         <div className="mb-5 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
@@ -624,7 +622,7 @@ export default function CustomerSettingsPage() {
         </div>
       )}
 
-      <form
+      {isAccountSettingsView ? <form
         onSubmit={handleSubmit}
         className="space-y-6"
       >
@@ -941,8 +939,7 @@ export default function CustomerSettingsPage() {
             )}
           </button>
         </div>
-      </form>
-      <PreferencesPanel role="customer" />
+      </form> : <PreferencesPanel role="customer" />}
     </div>
   );
 }
