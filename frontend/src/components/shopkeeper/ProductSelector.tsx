@@ -1,3 +1,4 @@
+import { preferenceCurrency as currency } from "@/lib/preference-formatters";
 import { Barcode, Check, ChevronDown, Loader2, Search, ScanLine, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -39,9 +40,6 @@ interface Props {
   onClear: () => void;
 }
 
-function currency(value: number) {
-  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(value);
-}
 function variantLabel(v: Variant) {
   return Object.entries(v.attributes).map(([key, value]) => `${key}: ${value}`).join(" • ");
 }
