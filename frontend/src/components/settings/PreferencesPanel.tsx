@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell, Check, ChevronRight, CircleUserRound, Download, FileText, HelpCircle,
-  Loader2, Palette, Settings2, Shield, SlidersHorizontal, Store, Trash2, Wallet,
+  Loader2, Palette, Settings2, Shield, SlidersHorizontal, Store, Wallet,
   Award, Save, Sun, Moon, Monitor,
 } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
@@ -128,11 +128,6 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
   const navigate = useNavigate();
   const { theme, setTheme, customThemes, activeCustomThemeId, saveCustomTheme, applyCustomTheme } = useTheme();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [customThemeName, setCustomThemeName] = useState("");
-  const [customThemeMode, setCustomThemeMode] = useState<"light" | "dark">("dark");
-  const [customPrimary, setCustomPrimary] = useState("#3b82f6");
-  const [customBackground, setCustomBackground] = useState("#09090b");
-  const [customSurface, setCustomSurface] = useState("#18181b");
   const [values, setValues] = useState<Record<string, string | boolean>>(defaults);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
