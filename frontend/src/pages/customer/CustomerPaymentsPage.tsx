@@ -1,3 +1,4 @@
+import { preferenceCurrency as currency, preferenceDate as date, preferenceDateTime as dateTime } from "@/lib/preference-formatters";
 import {
   CreditCard,
   FileText,
@@ -60,61 +61,6 @@ interface LedgerResponse {
   };
 
   message?: string;
-}
-
-function currency(value: number) {
-  return new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    },
-  ).format(value);
-}
-
-function date(value?: string) {
-  if (!value) {
-    return "—";
-  }
-
-  const parsed = new Date(value);
-
-  if (Number.isNaN(parsed.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    },
-  ).format(parsed);
-}
-
-function dateTime(value?: string) {
-  if (!value) {
-    return "—";
-  }
-
-  const parsed = new Date(value);
-
-  if (Number.isNaN(parsed.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    },
-  ).format(parsed);
 }
 
 function statusLabel(
