@@ -1,4 +1,8 @@
 import { preferenceCurrency as formatCurrency, preferenceDate as formatDate } from "@/lib/preference-formatters";
+
+function formatCompactCurrency(value: number) {
+  return formatCurrency(value);
+}
 import {
   BarChart3,
   CalendarDays,
