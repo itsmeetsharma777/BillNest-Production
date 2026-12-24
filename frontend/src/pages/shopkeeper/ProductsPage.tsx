@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency } from "@/lib/preference-formatters";
 import {
   useEffect,
   useMemo,
@@ -135,19 +136,6 @@ const emptyForm: ProductForm = {
  * HELPERS
  * ============================================================
  */
-
-function formatCurrency(
-  value: number,
-) {
-  return new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    },
-  ).format(value);
-}
 
 /*
  * GTIN check-digit validation.
