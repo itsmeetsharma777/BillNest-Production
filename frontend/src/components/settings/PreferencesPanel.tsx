@@ -54,7 +54,7 @@ const shopkeeperCategories: Category[] = [
     { key: "warrantyExpiryAlerts", label: "Warranty expiry notifications", kind: "toggle" },
     { key: "warrantyTerms", label: "Include default warranty terms", kind: "toggle" },
   ]}},
-  { title: "Shop / Account", description: "Shop name, GST details, contact information and business address.", icon: Store, routeTo: "/shopkeeper/settings?step=business" },
+  { title: "Shop / Account", description: "Shop name, GST details, contact information and business address.", icon: Store, routeTo: "/shopkeeper/settings?section=account" },
   { title: "Help & Support", description: "Find help and support resources.", icon: HelpCircle, section: { title: "Help & Support", description: "Support resources for your BillNest workspace.", fields: [
     { key: "personalizedNotices", label: "Show helpful in-app guidance", kind: "toggle" },
   ]}},
