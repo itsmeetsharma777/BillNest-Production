@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate } from "@/lib/preference-formatters";
 import {
   useCallback,
   useEffect,
@@ -215,47 +216,6 @@ function normalizeInvoice(
       invoice.updatedAt ??
       "",
   };
-}
-
-function formatCurrency(
-  value: number,
-) {
-  return new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    },
-  ).format(value);
-}
-
-function formatDate(
-  date: string,
-) {
-  if (!date) {
-    return "—";
-  }
-
-  const parsed =
-    new Date(date);
-
-  if (
-    Number.isNaN(
-      parsed.getTime(),
-    )
-  ) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    },
-  ).format(parsed);
 }
 
 function getStatusLabel(
