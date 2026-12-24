@@ -22,6 +22,27 @@ function translateHindiText(value: string): string {
   const translated = hindiTranslations[trimmed];
   return translated ? value.replace(trimmed, translated) : value;
 }
+function applyEnglishTranslations(root: Node = document.body) {
+  const reverse = new Map(Object.entries(hindiTranslations).map(([english, hindi]) => [hindi, english]));
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode as Text;
+    const original = node.textContent ?? "";
+    const translated = reverse.get(original.trim());
+    if (translated) node.textContent = original.replace(original.trim(), translated);
+  }
+  if (root instanceof Element) {
+    for (const element of [root, ...Array.from(root.querySelectorAll("*"))]) {
+      for (const attribute of ["placeholder", "title", "aria-label", "alt"]) {
+        const value = element.getAttribute(attribute);
+        if (value) {
+          const translated = reverse.get(value.trim());
+          if (translated) element.setAttribute(attribute, value.replace(value.trim(), translated));
+        }
+      }
+    }
+  }
+}
 function applyHindiTranslations(root: Node = document.body) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
