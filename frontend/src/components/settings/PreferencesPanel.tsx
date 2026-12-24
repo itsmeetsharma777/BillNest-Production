@@ -179,19 +179,19 @@ export default function PreferencesPanel({ role }: { role: "shopkeeper" | "custo
 
   if (loading) return <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin"/>Loading settings…</div>;
 
-  return <div className="mx-auto w-full max-w-4xl space-y-7 py-4 sm:py-8">
+  return <div className="mx-auto w-full max-w-3xl space-y-6 py-3 sm:py-6">
     <header>
       <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">BILLNEST · SETTINGS</div>
-      <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Settings</h2>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Settings</h2>
       <p className="mt-2 text-sm text-muted-foreground">Manage your {role === "shopkeeper" ? "business workspace" : "customer account"} preferences.</p>
     </header>
 
     <main className="min-w-0">
         {!activeEntry ? <div>
-          <div className="mb-3 border-b pb-5"><h3 className="text-lg font-semibold">All settings</h3><p className="mt-1 text-sm text-muted-foreground">Choose a category to view its settings.</p></div>
+          <div className="mb-2 border-b pb-4"><h3 className="text-base font-semibold">All settings</h3><p className="mt-1 text-sm text-muted-foreground">Choose a category to view its settings.</p></div>
           <div className="divide-y divide-border/70">
-            {categories.map((category) => { const Icon = category.icon; return <button key={category.title} type="button" onClick={() => { if (category.routeTo) { navigate(category.routeTo); return; } setActiveCategory(category.title); setError(""); setSuccess(""); }} className="group flex w-full items-center gap-5 px-1 py-6 text-left transition-colors hover:bg-muted/30 sm:py-7">
-              <span className="flex size-11 shrink-0 items-center justify-center text-muted-foreground sm:size-12"><Icon className="size-6 sm:size-7"/></span><span className="min-w-0 flex-1"><span className="block text-lg font-semibold tracking-tight sm:text-xl">{category.title}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground sm:text-base">{category.description}</span></span><ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"/>
+            {categories.map((category) => { const Icon = category.icon; return <button key={category.title} type="button" onClick={() => { if (category.routeTo) { navigate(category.routeTo); return; } setActiveCategory(category.title); setError(""); setSuccess(""); }} className="group flex w-full items-center gap-4 px-1 py-4 text-left transition-colors hover:bg-muted/30 sm:py-5">
+              <span className="flex size-9 shrink-0 items-center justify-center text-muted-foreground sm:size-10"><Icon className="size-5 sm:size-5"/></span><span className="min-w-0 flex-1"><span className="block text-base font-semibold tracking-tight sm:text-lg">{category.title}</span><span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground sm:text-sm">{category.description}</span></span><ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"/>
             </button>; })}
           </div>
         </div> : <>
