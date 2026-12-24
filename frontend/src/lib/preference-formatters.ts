@@ -2,7 +2,8 @@ const datePattern = () => document.documentElement.dataset.dateFormat ?? "DD/MM/
 const timePattern = () => document.documentElement.dataset.timeFormat ?? "12-hour";
 const currencyPreference = () => document.documentElement.dataset.currency ?? "INR (₹)";
 
-export function preferenceCurrency(amount: number): string {
+export function preferenceCurrency(amount?: number | null): string {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) return "—";
   const raw = currencyPreference();
   const currency = raw.startsWith("USD") ? "USD" : raw.startsWith("EUR") ? "EUR" : raw.startsWith("GBP") ? "GBP" : "INR";
   return new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 2 }).format(Number(amount) || 0);
