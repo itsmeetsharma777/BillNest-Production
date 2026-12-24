@@ -1,3 +1,4 @@
+import { preferenceCurrency as formatCurrency, preferenceDate as formatDate } from "@/lib/preference-formatters";
 import {
   FileText,
   Loader2,
@@ -40,45 +41,6 @@ interface BillsResponse {
     bill?: CustomerBill;
   };
   message?: string;
-}
-
-function formatCurrency(
-  value?: number | null,
-) {
-  if (
-    value === null ||
-    value === undefined ||
-    !Number.isFinite(value)
-  ) {
-    return "—";
-  }
-
-  return new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2,
-    },
-  ).format(value);
-}
-
-function formatDate(value?: string) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat(
-    "en-IN",
-    {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    },
-  ).format(date);
 }
 
 export default function CustomerBillsPage() {
