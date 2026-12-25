@@ -78,6 +78,10 @@ Status here means the module/code structure exists; it is not a blanket claim th
 - Cross-tenant authenticated access, shop setup, dashboard data correctness, full invoice/payment/warranty workflows, and many settings/document flows still require stronger dedicated fixtures and verification.
 - Mutating tests should run only against staging with disposable accounts/data; production data and live payment credentials must not be used.
 
+
+### Repository governance
+- The GitHub branch metadata reported `main` as unprotected, with required status checks disabled. CI currently runs on pushes, but the repository does not enforce successful checks before changes can land. Add branch protection/rules requiring the relevant checks once the workflow is reliable.
+
 ## 6. Cleanup performed during Chunk 01
 
 - Deleted tracked root-level `cookies.txt` from `main`.
